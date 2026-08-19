@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Teste Científico de Ovalidade</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            background:
+                radial-gradient(circle at top, #fff9d6 0%, #f4e7b0 45%, #d7c58a 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #272727;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.96);
+            border-radius: 28px;
+            padding: 35px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+            text-align: center;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .egg {
+            font-size: 100px;
+            animation: floating 2s ease-in-out infinite;
+            margin-bottom: 10px;
+        }
+
+        @keyframes floating {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        h1 {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        h2 {
+            font-size: 27px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            line-height: 1.5;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .warning {
+            background: #fff4c2;
+            border: 2px solid #e7c84b;
+            padding: 13px;
+            border-radius: 12px;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        button {
+            border: none;
+            border-radius: 14px;
+            padding: 15px 25px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            background: #f0c419;
+            color: #332900;
+            transition: 0.2s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: scale(1.04);
+            background: #ffd633;
+        }
+
+        .question-number {
+            color: #999;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .question {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 15px 0 25px;
+        }
+
+        .answers {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .answer {
+            width: 100%;
+            background: #f5f5f5;
+            color: #333;
+            border: 2px solid #ddd;
+            margin: 0;
+        }
+
+        .answer:hover {
+            background: #fff3a8;
+            border-color: #e7c84b;
+        }
+
+        .progress-container {
+            height: 12px;
+            background: #eee;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 25px;
+        }
+
+        .progress {
+            height: 100%;
+            width: 0%;
+            background: #f0c419;
+            transition: width 0.4s;
+        }
+
+        .result-number {
+            font-size: 72px;
+            font-weight: 900;
+            color: #e0a900;
+            margin: 10px 0;
+        }
+
+        .result-bar {
+            width: 100%;
+            height: 28px;
+            background: #eee;
+            border-radius: 30px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .result-fill {
+            height: 100%;
+            width: 0%;
+            background: #f0c419;
+            transition: width 1.5s ease;
+        }
+
+        .result-title {
+            font-size: 28px;
+            font-weight: bold;
+            margin: 20px 0 10px;
+        }
+
+        .scientific {
+            font-size: 12px;
+            color: #999;
+            margin-top: 25px;
+        }
+
+        .stamp {
+            display: inline-block;
+            border: 3px dashed #d2a900;
+            padding: 10px 18px;
+            border-radius: 10px;
+            color: #a27d00;
+            font-weight: bold;
+            transform: rotate(-3deg);
+            margin-top: 20px;
+        }
+
+        @media (max-width: 500px) {
+            .card {
+                padding: 25px 18px;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+
+            .question {
+                font-size: 21px;
+            }
+
+            .egg {
+                font-size: 80px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- INÍCIO -->
+    <div class="card" id="startScreen">
+
+        <div class="egg">🥚</div>
+
+        <h1>Teste Científico de Ovalidade</h1>
+
+        <p>
+            Descubra, através de uma metodologia extremamente confiável,
+            qual é o seu percentual de ovo.
+        </p>
+
+        <div class="warning">
+            ⚠️ Este teste foi desenvolvido por cientistas que definitivamente
+            não existem.
+        </div>
+
+        <button onclick="startTest()">
+            COMEÇAR TESTE 🥚
+        </button>
+
+    </div>
+
+
+    <!-- PERGUNTAS -->
+    <div class="card hidden" id="quizScreen">
+
+        <div class="question-number" id="questionNumber">
+            Pergunta 1 de 7
+        </div>
+
+        <div class="progress-container">
+            <div class="progress" id="progress"></div>
+        </div>
+
+        <div class="question" id="question">
+            Pergunta aqui
+        </div>
+
+        <div class="answers" id="answers"></div>
+
+    </div>
+
+
+    <!-- RESULTADO -->
+    <div class="card hidden" id="resultScreen">
+
+        <div class="egg">🥚</div>
+
+        <h2>ANÁLISE CONCLUÍDA</h2>
+
+        <p>
+            O laboratório terminou de analisar suas respostas.
+        </p>
+
+        <div class="result-number" id="resultNumber">
+            0%
+        </div>
+
+        <div class="result-bar">
+            <div class="result-fill" id="resultFill"></div>
+        </div>
+
+        <div class="result-title" id="resultTitle">
+            Resultado
+        </div>
+
+        <p id="resultText">
+            Resultado...
+        </p>
+
+        <div class="stamp">
+            🥚 OVALIDADE CERTIFICADA 🥚
+        </div>
+
+        <p class="scientific">
+            *Resultados sem qualquer validade científica.
+            Nenhum ovo foi prejudicado durante este estudo.
+        </p>
+
+        <button onclick="restart()">
+            FAZER TESTE NOVAMENTE
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    const questions = [
+
+        {
+            question: "Você já levou pão com ovo para a escola?",
+            answers: [
+                ["Nunca", 0],
+                ["Talvez uma vez", 10],
+                ["Sim", 25],
+                ["Prefiro não comentar", 25]
+            ]
+        },
+
+        {
+            question: "Uma sala inteira já sentiu cheiro de ovo por sua causa?",
+            answers: [
+                ["Não", 0],
+                ["Isso é uma acusação", 15],
+                ["Talvez...", 20],
+                ["Sim", 25]
+            ]
+        },
+
+        {
+            question: "Quando alguém fala 'ovo', você imediatamente fica desconfiado?",
+            answers: [
+                ["Não", 0],
+                ["Um pouco", 10],
+                ["Talvez", 15],
+                ["Sim", 25]
+            ]
+        },
+
+        {
+            question: "Qual é sua relação atual com ovos?",
+            answers: [
+                ["Normal", 0],
+                ["Respeitosa", 5],
+                ["Complicada", 15],
+                ["Histórica", 25]
+            ]
+        },
+
+        {
+            question: "Você já tentou negar qualquer envolvimento com ovos?",
+            answers: [
+                ["Não", 0],
+                ["Não lembro", 10],
+                ["Talvez", 20],
+                ["Sim", 25]
+            ]
+        },
+
+        {
+            question: "Se alguém trouxer um pão com ovo para perto de você, você:",
+            answers: [
+                ["Continuo normalmente", 0],
+                ["Olho estranho", 10],
+                ["Me afasto", 15],
+                ["EVACUO O LOCAL", 25]
+            ]
+        },
+
+        {
+            question: "Última pergunta: você é um ovo?",
+            answers: [
+                ["Não", 0],
+                ["Com certeza não", 5],
+                ["Talvez", 20],
+                ["🥚", 30]
+            ]
+        }
+
+    ];
+
+
+    let currentQuestion = 0;
+    let score = 0;
+
+
+    function startTest() {
+
+        currentQuestion = 0;
+        score = 0;
+
+        document.getElementById("startScreen")
+            .classList.add("hidden");
+
+        document.getElementById("quizScreen")
+            .classList.remove("hidden");
+
+        showQuestion();
+    }
+
+
+    function showQuestion() {
+
+        const q = questions[currentQuestion];
+
+        document.getElementById("questionNumber").textContent =
+            `Pergunta ${currentQuestion + 1} de ${questions.length}`;
+
+        document.getElementById("question").textContent =
+            q.question;
+
+        const progress =
+            (currentQuestion / questions.length) * 100;
+
+        document.getElementById("progress").style.width =
+            progress + "%";
+
+        const answersContainer =
+            document.getElementById("answers");
+
+        answersContainer.innerHTML = "";
+
+        q.answers.forEach(answer => {
+
+            const button = document.createElement("button");
+
+            button.className = "answer";
+
+            button.textContent = answer[0];
+
+            button.onclick = function() {
+                selectAnswer(answer[1]);
+            };
+
+            answersContainer.appendChild(button);
+
+        });
+
+    }
+
+
+    function selectAnswer(points) {
+
+        score += points;
+
+        currentQuestion++;
+
+        if (currentQuestion < questions.length) {
+
+            showQuestion();
+
+        } else {
+
+            showResult();
+
+        }
+
+    }
+
+
+    function showResult() {
+
+        document.getElementById("quizScreen")
+            .classList.add("hidden");
+
+        document.getElementById("resultScreen")
+            .classList.remove("hidden");
+
+        // Máximo possível = 175
+        let percentage =
+            Math.round((score / 175) * 100);
+
+        // Pequena garantia para evitar valores estranhos
+        percentage = Math.max(0, Math.min(100, percentage));
+
+        document.getElementById("resultNumber")
+            .textContent = percentage + "%";
+
+        setTimeout(() => {
+
+            document.getElementById("resultFill")
+                .style.width = percentage + "%";
+
+        }, 100);
+
+
+        let title;
+        let text;
+
+        if (percentage < 20) {
+
+            title = "🥚 NÃO MUITO OVO";
+
+            text =
+                "Os cientistas estão confusos. " +
+                "Há pouquíssimos indícios de atividade oval em seu organismo.";
+
+        }
+
+        else if (percentage < 40) {
+
+            title = "🥚 OVO EM POTENCIAL";
+
+            text =
+                "Existem alguns sinais preocupantes. " +
+                "Recomendamos manter distância de frigideiras.";
+
+        }
+
+        else if (percentage < 60) {
+
+            title = "🥚 OVO SUSPEITO";
+
+            text =
+                "O laboratório encontrou evidências consideráveis. " +
+                "Você está começando a apresentar características ovais.";
+
+        }
+
+        else if (percentage < 80) {
+
+            title = "🥚 OVO AVANÇADO";
+
+            text =
+                "A situação é séria. " +
+                "Testemunhas provavelmente já suspeitavam disso.";
+
+        }
+
+        else if (percentage < 95) {
+
+            title = "🥚 OVO PROFISSIONAL";
+
+            text =
+                "Os cientistas recomendam aceitar seu destino. " +
+                "Você atingiu níveis extremamente elevados de ovalidade.";
+
+        }
+
+        else {
+
+            title = "🥚 O OVO";
+
+            text =
+                "Não há mais dúvidas. " +
+                "Você transcendeu a humanidade e alcançou sua forma final: OVO.";
+
+        }
+
+
+        document.getElementById("resultTitle")
+            .textContent = title;
+
+        document.getElementById("resultText")
+            .textContent = text;
+
+    }
+
+
+    function restart() {
+
+        document.getElementById("resultScreen")
+            .classList.add("hidden");
+
+        document.getElementById("startScreen")
+            .classList.remove("hidden");
+
+        document.getElementById("resultFill")
+            .style.width = "0%";
+
+    }
+
+</script>
+
+</body>
+</html>
